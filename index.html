@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>गणेश चतुर्थीच्या हार्दिक शुभेच्छा</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #fff3e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            max-width: 90%;
+            width: 100%;
+            text-align: center;
+        }
+        .image-container {
+            border: 5px solid #ff9800;
+            border-radius: 15px;
+            padding: 10px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: inline-block;
+            margin-bottom: 15px;
+            /* Placeholder for image */
+            min-height: 250px;
+            min-width: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2em;
+            color: #ccc;
+            font-style: italic;
+        }
+        .ganesh-image {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 10px;
+        }
+        .greeting-text {
+            font-size: 1.8em;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff9800, #ff5722, #f44336);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            margin-top: 15px;
+            animation: text-pop-up 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) both;
+        }
+        @keyframes text-pop-up {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .input-group {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        #nameInput {
+            padding: 8px;
+            width: 90%;
+            max-width: 250px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 0.9em;
+            text-align: center;
+            outline: none;
+        }
+        .share-link {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 1em;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+            display: inline-block;
+        }
+        .share-link:hover {
+            background-color: #45a049;
+        }
+        /* Style for the song control */
+        #songControl {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="image-container" id="image-placeholder">
+        तुमची प्रतिमा इथे जोडा
+    </div>
+    
+    <h2 class="greeting-text" id="greeting">विजय पाटील कडून तुम्हाला गणेश चतुर्थीच्या हार्दिक शुभेच्छा</h2>
+
+    <div class="input-group">
+        <input type="text" id="nameInput" placeholder="येथे तुमचे नाव टाका">
+        <a id="shareLink" class="share-link" href="#" target="_blank">व्हाट्सअप ला शेअर करा</a>
+    </div>
+</div>
+
+<script>
+    const nameInput = document.getElementById('nameInput');
+    const greetingElement = document.getElementById('greeting');
+    const shareLink = document.getElementById('shareLink');
+    const defaultName = 'विजय पाटील';
+    
+    function updateGreeting(name) {
+        if (name && name.trim() !== '') {
+            greetingElement.textContent = `${name} कडून तुम्हाला गणेश चतुर्थीच्या हार्दिक शुभेच्छा`;
+        } else {
+            greetingElement.textContent = `गणेश चतुर्थीच्या हार्दिक शुभेच्छा`;
+        }
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const sharedName = urlParams.get('name');
+
+    if (sharedName && sharedName.trim() !== '') {
+        const decodedName = decodeURIComponent(sharedName);
+        nameInput.value = decodedName;
+        updateGreeting(decodedName);
+    } else {
+        updateGreeting(defaultName);
+    }
+
+    nameInput.addEventListener('input', (e) => {
+        const currentName = e.target.value.trim();
+        if (currentName) {
+            updateGreeting(currentName);
+        } else {
+            updateGreeting(defaultName);
+        }
+    });
+
+    function updateShareLink() {
+        const currentName = nameInput.value.trim() || defaultName;
+        
+        const genericShareUrl = `${window.location.protocol}//${window.location.host}${window.location.pathname}`;
+        
+        const finalShareText = `${currentName} कडून तुम्हाला गणेश चतुर्थीच्या हार्दिक शुभेच्छा\nगणपती दर्शनासाठी येथे क्लिक करा\n${genericShareUrl}`;
+        
+        const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(finalShareText)}`;
+        shareLink.href = whatsappUrl;
+    }
+
+    updateShareLink();
+    nameInput.addEventListener('input', updateShareLink);
+</script>
+
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'cc7d922839a49cb16137d782ae9442ad',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/cc7d922839a49cb16137d782ae9442ad/invoke.js"></script>
